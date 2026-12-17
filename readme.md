@@ -2,9 +2,13 @@
 
 This package contains a series of utility classes that I use frequently in projects, most of the utilities are built with laravel in mind.
 
+### Requirements
+
+Utilities 2.x requires PHP 8.3 or newer and Illuminate Support 12 or newer. The test matrix covers Laravel 12 on PHP 8.3–8.5 and Laravel 13 on PHP 8.3–8.6. The open-ended Illuminate constraint permits later versions. For older PHP or Laravel versions, use Utilities 1.x.
+
 ### Installation
 
-Install using `composer require michaeljennings/utilities`.
+Install using `composer require "michaeljennings/utilities:^2.0"`.
 
 ### Refinery Caching
 
@@ -12,7 +16,7 @@ Occasionally when using the [refinery](https://github.com/michaeljennings/refine
 
 To fix this you can use the `CachesTemplates` trait.
 
-Firstly, you need to install the [michaeljennings/broker](https://github.com/michaeljennings/broker) package.
+Install [michaeljennings/refinery](https://github.com/michaeljennings/refinery) and [michaeljennings/broker](https://github.com/michaeljennings/broker) to use this optional integration. The 2.x versions of both packages are tested with Utilities 2.x.
 
 Then on the class you want to refine implement the `Cacheable` interface. See the broker documentation for more information.
 
@@ -47,7 +51,7 @@ Finally implement the `CachesTemplates` trait on your refinery.
 ```php
 class Example extends Michaeljennings\Refinery\Refinery
 {
-    use CachesTemplates;
+    use \MichaelJennings\Utilities\CachesTemplates;
     
     public function setTemplate($item)
     {
@@ -91,4 +95,12 @@ I usually resolve class using laravel's IOC container, but if you want to new it
 
 ```php
 $domainBuilder = new MichaelJennings\Utilities\DomainBuilder(config('utilities.domains'));
+```
+
+
+### Running the tests
+
+```sh
+composer install
+composer test
 ```

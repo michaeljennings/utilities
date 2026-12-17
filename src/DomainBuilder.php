@@ -19,7 +19,7 @@ class DomainBuilder
      */
     protected $domains;
 
-    public function __construct(array $domains = null)
+    public function __construct(?array $domains = null)
     {
         if (! $domains) {
             $domains = config('utilities.domains');

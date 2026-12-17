@@ -1,36 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<phpunit backupGlobals="false"
-         backupStaticAttributes="false"
-         bootstrap="./vendor/autoload.php"
-         colors="true"
-         convertErrorsToExceptions="true"
-         convertNoticesToExceptions="true"
-         convertWarningsToExceptions="true"
-         processIsolation="false"
-         stopOnFailure="false"
->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="./vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php" colors="true" cacheDirectory=".phpunit.cache"
+         failOnDeprecation="true" failOnPhpunitDeprecation="true">
     <testsuites>
-        <testsuite name="Standard Test Suite">
-            <directory>./tests</directory>
+        <testsuite name="Utilities">
+            <directory>tests</directory>
         </testsuite>
     </testsuites>
-
+    <source>
+        <include>
+            <directory suffix=".php">src</directory>
+        </include>
+    </source>
     <php>
-        <includePath>.</includePath>
-        <server name="REQUEST_URI" value="http://dev.testing.com"/>
-        <server name="HTTP_HOST" value="dev.testing.com"/>
         <env name="APP_ENV" value="testing"/>
-        <env name="CACHE_DRIVER" value="array"/>
-        <env name="SESSION_DRIVER" value="array"/>
-        <env name="QUEUE_DRIVER" value="sync"/>
-        <env name="DB_CONNECTION" value="sqlite"></env>
-        <env name="DB_DATABASE" value=":memory:"></env>
-        <env name="APP_URL" value="http://dev.testing.com"></env>
+        <env name="CACHE_STORE" value="array" force="true"/>
     </php>
-
-    <filter>
-        <whitelist>
-            <directory>./src/</directory>
-        </whitelist>
-    </filter>
 </phpunit>
